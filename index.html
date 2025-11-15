@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>CFG → CNF Converter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>CFG → CNF Converter</h1>
+    <form method="post">
+      <label for="grammar">Enter grammar (example):</label><br>
+      <textarea id="grammar" name="grammar" rows="8" cols="60" placeholder="S -> ASA | aB&#10;A -> B | S&#10;B -> b" required>{{ request.form.get('grammar', '') }}</textarea><br>
+      <button type="submit">Convert to CNF</button>
+    </form>
+
+    {% if cnf_output %}
+      <h2>CNF Result</h2>
+      <pre>{{ cnf_output }}</pre>
+    {% endif %}
+  </div>
+</body>
+</html>
